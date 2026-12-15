@@ -1,0 +1,99 @@
+import requests
+import threading
+import random
+B = '\x1b[38;5;208m'  # برتقالي
+E = '\033[1;31m'  # أحمر
+F = '\033[2;32m'  # أخضر
+
+print(f'''{B}{E}==============================
+|{F}[+] TeleGram  : {B} @T_S7Q    |
+|{F}[+] Instagram  : {B} smiling |
+|{F}[+] Tool  : {B}Username Tik |
+{E}==============================''')
+
+ID = input(F + 'ENTER YOUR ID: ')
+token = input(B + 'ENTER YOUR TOKEN: ')
+def TikTok(user):
+    try:
+        memo = random.randint(100, 300)
+        O = f'\x1b[38;5;{memo}m'
+        headers = {
+            "Host": "www.tiktok.com",
+            "sec-ch-ua": "\" Not A;Brand\";v=\"99\", \"Chromium\";v=\"99\", \"Google Chrome\";v=\"99\"",
+            "sec-ch-ua-mobile": "?1",
+            "sec-ch-ua-platform": "\"Android\"",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "Mozilla/5.0 (Linux; Android 8.0.0; Plume L2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.88 Mobile Safari/537.36",
+            "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9",
+            "sec-fetch-site": "none",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-user": "?1",
+            "sec-fetch-dest": "document",
+            "accept-language": "en-US,en;q=0.9,ar-DZ;q=0.8,ar;q=0.7,fr;q=0.6,hu;q=0.5,zh-CN;q=0.4,zh;q=0.3"
+        }
+        
+        response = requests.get(f'https://www.tiktok.com/@{user}', headers=headers)
+        tikinfo = response.text        
+        getting = tikinfo.split('webapp.user-detail"')[1].split('"RecommendUserList"')[0]
+        user_id = getting.split('id":"')[1].split('",')[0]
+        followers = getting.split('followerCount":')[1].split(',"')[0]
+        following = getting.split('followingCount":')[1].split(',"')[0]      
+        print(user_id, followers, following, user)
+        print(f"{O}BAD USERNAME Server 1: {user}")
+        print("_" *60)
+    except (KeyError, IndexError):
+    	print(f"{F}Good Username : {user}")
+    	tlg = f'''
+Hi hunt Username TikTok
+⋘─────━*𝐀𝑳 𝐂𝐎𝐁𝐑𝐀*━─────⋙
+Good Username : {user}
+TikTok ==√
+BY ==> @T_S7Q
+⋘─────━*smiling*━─────⋙'''
+    	requests.post(f'https://api.telegram.org/bot{token}/sendMessage?chat_id={ID}&text={tlg}')
+    	print(F + tlg)
+    	
+    	
+           
+            
+              
+    except requests.exceptions.ConnectionError:
+        print("Turn VPN ONNN .!!!")
+    
+ 
+def randomusers():
+    while True:
+        v1 = ''.join(random.choice('1234567890qwertyuiopasdfghjklzxcvbnm') for i in range(1))
+        v2 = ''.join(random.choice('1234567890qwertyuiopasdfghjklzxcvbnm') for i in range(1))
+        v3 = ''.join(random.choice('1234567890qwertyuiopasdfghjklzxcvbnm') for i in range(1))
+        v4 = ''.join(random.choice('1234567890qwertyuiopasdfghjklzxcvbnm') for i in range(1))
+        v5 = ''.join(random.choice('._') for i in range(1))
+        v6 = ''.join(random.choice('_') for i in range(1))
+        all = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+        simm = random.choice(all)
+        defr = random.choice(all.replace(simm, ''))
+        stru = simm * (6 - 1) + defr  
+        hh = ''.join(random.sample(stru, 6))      
+        user1 = v6 + v1 + v2 + v3
+        user2 = v1 + v2 + v3 + v4
+        user3 = v2 + v5 + v3 + v4
+        user5 = v2 + v3 + v5 + v4      
+        user6 = v6 + v1 + v2 + v5 + v3
+        user7 = v1 + v2 + v3 + v4 + v6
+        user8 = v2 + v5 + v3 + v4 + v1
+        user9 = v2 + v3 + v5 + v4 + v2      
+        user10 = hh
+        user11 = hh + v6
+        ahmed = (user1, user2, user3, user5, user6, user7, user8, user9, user10, user11)
+        user = random.choice(ahmed)
+        TikTok(user)
+
+Threads = []
+for _ in range(7):
+    t = threading.Thread(target=randomusers)
+    t.start()
+    Threads.append(t)
+
+for thread in Threads:
+    thread.join()
+    
